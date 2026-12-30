@@ -1,0 +1,125 @@
+[gd_scene load_steps=4 format=3 uid="uid://introscene01"]
+
+[ext_resource type="Script" path="res://scripts/intro_controller.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxOverlay"]
+bg_color = Color(0.03, 0.04, 0.07, 0.72)
+
+[sub_resource type="Environment" id="Environment_intro"]
+background_mode = 1
+background_color = Color(0.05, 0.06, 0.1, 1)
+ambient_light_source = 1
+ambient_light_color = Color(0.35, 0.4, 0.55, 1)
+ambient_light_energy = 0.6
+fog_enabled = true
+fog_light_color = Color(0.2, 0.22, 0.3, 1)
+fog_density = 0.01
+
+[node name="Intro" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_intro")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 5, 6)
+fov = 55.0
+current = true
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-45, -30, 0)
+light_energy = 1.1
+
+[node name="OverlayFade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="IntroUI" type="CanvasLayer" parent="."]
+
+[node name="Top" type="Control" parent="IntroUI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="IntroUI/Top"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 50.0
+offset_right = 300.0
+offset_bottom = 140.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
+theme_override_font_sizes/font_size = 44
+text = "LAST ONE STANDING"
+horizontal_alignment = 1
+
+[node name="SkipButton" type="Button" parent="IntroUI/Top"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+offset_left = -130.0
+offset_top = 36.0
+offset_right = -24.0
+offset_bottom = 86.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 20
+text = "SKIP »"
+
+[node name="NarratorPanel" type="PanelContainer" parent="IntroUI/Top"]
+layout_mode = 1
+anchors_preset = 12
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+offset_left = 30.0
+offset_top = -420.0
+offset_right = -30.0
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxOverlay")
+
+[node name="NarratorLabel" type="RichTextLabel" parent="IntroUI/Top/NarratorPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/default_color = Color(1, 0.96, 0.9, 1)
+theme_override_font_sizes/normal_font_size = 26
+bbcode_enabled = true
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartButton" type="Button" parent="IntroUI/Top"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(280, 70)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = -35.0
+offset_right = 140.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+text = "ENTER THE ARENA ▶"

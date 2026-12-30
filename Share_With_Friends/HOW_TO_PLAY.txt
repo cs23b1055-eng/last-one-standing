@@ -1,0 +1,21 @@
+LAST ONE STANDING - How to Play (Share Build)
+=============================================
+
+Easiest way (recommended): host the folder locally, then open it in a browser.
+
+Option A (Python, usually already installed):
+  1. Open a terminal in this folder
+  2. Run:  python3 -m http.server 8080
+  3. Open: http://localhost:8080 in Chrome/Firefox/Edge
+
+Option B (Node):
+  npx serve .
+
+Option C:
+  Upload the contents of this folder to any static web host (or itch.io as HTML5).
+
+Notes:
+- Click/tap once to start audio (browser autoplay policy).
+- Controls: WASD/Arrow keys or on-screen joystick to move, hold RUN to sprint.
+- Freeze during RED LIGHT (when the doll turns around).
+- The included LAST_ONE_STANDING_web.zip is the same web build packaged as a zip.

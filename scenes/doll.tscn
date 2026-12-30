@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://doll00001"]
+
+[ext_resource type="Script" path="res://scripts/doll_controller.gd" id="1_script"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_platform"]
+top_radius = 1.8
+bottom_radius = 2.2
+height = 0.6
+
+[node name="Doll" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Platform" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.3, 0)
+mesh = SubResource("CylinderMesh_platform")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Tree" type="Node3D" parent="."]
+position = Vector3(0, 0, -3.5)

@@ -1,0 +1,142 @@
+[gd_scene load_steps=2 format=3 uid="uid://uigameplay"]
+
+[ext_resource type="Script" path="res://scripts/ui_manager.gd" id="1_script"]
+
+[node name="GameplayUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+mouse_filter = 2
+
+[node name="PhaseLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_left = 0.5
+anchor_top = 0.02
+anchor_right = 0.5
+offset_left = -200
+offset_top = 0
+offset_right = 200
+offset_bottom = 60
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "GREEN LIGHT"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="CountdownLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_left = 0.5
+anchor_top = 0.06
+anchor_right = 0.5
+offset_left = -120
+offset_top = 0
+offset_right = 120
+offset_bottom = 120
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 88
+text = "10"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_left = 0.5
+anchor_top = 0.15
+anchor_right = 0.5
+offset_left = -240
+offset_top = 0
+offset_right = 240
+offset_bottom = 40
+grow_horizontal = 2
+text = "RUN!"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="AliveLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 30
+offset_top = 230
+offset_right = 340
+offset_bottom = 265
+text = "Alive: 20 / 20"
+mouse_filter = 2
+
+[node name="ProgressLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 380
+offset_top = 230
+offset_right = 690
+offset_bottom = 265
+text = "0% to finish"
+horizontal_alignment = 2
+mouse_filter = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 30
+offset_top = 270
+offset_right = 690
+offset_bottom = 290
+max_value = 100
+mouse_filter = 2
+
+[node name="JoystickBase" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_left = 0
+anchor_top = 1
+offset_left = 30
+offset_top = -220
+offset_right = 220
+offset_bottom = -30
+grow_vertical = 0
+
+[node name="JoystickKnob" type="Panel" parent="JoystickBase"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 55
+offset_top = 55
+offset_right = 135
+offset_bottom = 135
+mouse_filter = 2
+
+[node name="RunButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1
+anchor_top = 1
+offset_left = -170
+offset_top = -190
+offset_right = -30
+offset_bottom = -50
+grow_horizontal = 0
+grow_vertical = 0
+text = "RUN"
+
+[node name="PauseButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1
+anchor_top = 0
+offset_left = -74
+offset_top = 24
+offset_right = -24
+offset_bottom = 74
+grow_horizontal = 0
+text = "||"

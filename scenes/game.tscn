@@ -1,0 +1,461 @@
+[gd_scene load_steps=7 format=3 uid="uid://gamescene001"]
+
+[ext_resource type="Script" path="res://scripts/game_controller.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/phase_manager.gd" id="2_phase"]
+
+[sub_resource type="StyleBoxFlat" id="SB_dark_panel"]
+bg_color = Color(0.05, 0.07, 0.12, 0.86)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.35, 0.35, 0.7)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="SB_joystick"]
+bg_color = Color(0.4, 0.45, 0.55, 0.18)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9, 0.9, 0.9, 0.3)
+corner_radius_top_left = 70
+corner_radius_top_right = 70
+corner_radius_bottom_right = 70
+corner_radius_bottom_left = 70
+
+[sub_resource type="StyleBoxFlat" id="SB_knob"]
+bg_color = Color(0.3, 0.9, 0.45, 0.75)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="SB_run"]
+bg_color = Color(0.85, 0.3, 0.25, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8, 0.6, 0.8)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[sub_resource type="StyleBoxFlat" id="SB_hp"]
+bg_color = Color(0.2, 0.85, 0.35, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="SB_stamina"]
+bg_color = Color(0.25, 0.7, 1.0, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 6, 8)
+fov = 65.0
+current = true
+
+[node name="PhaseManager" type="Node" parent="."]
+script = ExtResource("2_phase")
+
+[node name="GameUI" type="CanvasLayer" parent="."]
+
+[node name="HUDPanel" type="Control" parent="GameUI"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="PanelContainer" parent="GameUI/HUDPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 12.0
+offset_right = 260.0
+offset_bottom = 170.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("SB_dark_panel")
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="GameUI/HUDPanel/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 2
+mouse_filter = 2
+
+[node name="PhaseLabel" type="Label" parent="GameUI/HUDPanel/TopBar/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.4, 1)
+theme_override_font_sizes/font_size = 34
+text = "GREEN LIGHT"
+horizontal_alignment = 1
+
+[node name="CountdownLabel" type="Label" parent="GameUI/HUDPanel/TopBar/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 1, 0.85, 1)
+theme_override_font_sizes/font_size = 72
+text = "10"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="GameUI/HUDPanel/TopBar/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 18
+text = "RUN!  |  Round 1  |  Cycle 1/6"
+horizontal_alignment = 1
+
+[node name="StatsRow" type="HBoxContainer" parent="GameUI/HUDPanel/TopBar/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 30
+
+[node name="AliveLabel" type="Label" parent="GameUI/HUDPanel/TopBar/VBox/StatsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Alive: 20/20"
+horizontal_alignment = 1
+
+[node name="RoundLabel" type="Label" parent="GameUI/HUDPanel/TopBar/VBox/StatsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Round: 1"
+horizontal_alignment = 1
+
+[node name="BottomLeft" type="VBoxContainer" parent="GameUI/HUDPanel"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -120.0
+offset_right = 320.0
+offset_bottom = -20.0
+grow_vertical = 0
+theme_override_constants/separation = 6
+
+[node name="HPLabel" type="Label" parent="GameUI/HUDPanel/BottomLeft"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Health"
+
+[node name="HealthBar" type="ProgressBar" parent="GameUI/HUDPanel/BottomLeft"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 20)
+layout_mode = 2
+theme_override_styles/fill = SubResource("SB_hp")
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="StaminaLabel" type="Label" parent="GameUI/HUDPanel/BottomLeft"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Stamina"
+
+[node name="StaminaBar" type="ProgressBar" parent="GameUI/HUDPanel/BottomLeft"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 20)
+layout_mode = 2
+theme_override_styles/fill = SubResource("SB_stamina")
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="ProgressLabel" type="Label" parent="GameUI/HUDPanel/BottomLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Progress: 0%"
+
+[node name="ProgressBar" type="ProgressBar" parent="GameUI/HUDPanel/BottomLeft"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 14)
+layout_mode = 2
+max_value = 100.0
+value = 0.0
+show_percentage = false
+
+[node name="ControlsHint" type="Label" parent="GameUI/HUDPanel"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -90.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 0.75)
+theme_override_font_sizes/font_size = 14
+text = "WASD Move | Shift Sprint | Mouse Look
+LMB Light/Heavy | RMB Block | Space Dodge"
+horizontal_alignment = 2
+
+[node name="JoystickBase" type="Panel" parent="GameUI/HUDPanel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_top = -200.0
+offset_right = 220.0
+offset_bottom = -60.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("SB_joystick")
+
+[node name="JoystickKnob" type="Panel" parent="GameUI/HUDPanel/JoystickBase"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("SB_knob")
+
+[node name="RunButton" type="Button" parent="GameUI/HUDPanel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -190.0
+offset_right = -70.0
+offset_bottom = -70.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("SB_run")
+text = "RUN"
+
+[node name="PauseButton" type="Button" parent="GameUI/HUDPanel"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 72.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 26
+text = "II"
+
+[node name="GameOverPanel" type="PanelContainer" parent="GameUI"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -220.0
+offset_right = 320.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("SB_dark_panel")
+
+[node name="VBox" type="VBoxContainer" parent="GameUI/GameOverPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Title" type="Label" parent="GameUI/GameOverPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
+theme_override_font_sizes/font_size = 54
+text = "ELIMINATED"
+horizontal_alignment = 1
+
+[node name="ReasonLabel" type="Label" parent="GameUI/GameOverPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "You moved during RED LIGHT."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StatsLabel" type="Label" parent="GameUI/GameOverPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Survived: 00:00"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="RetryButton" type="Button" parent="GameUI/GameOverPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "Retry"
+
+[node name="MenuButton" type="Button" parent="GameUI/GameOverPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "Main Menu"
+
+[node name="VictoryPanel" type="PanelContainer" parent="GameUI"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -220.0
+offset_right = 320.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("SB_dark_panel")
+
+[node name="VBox" type="VBoxContainer" parent="GameUI/VictoryPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Title" type="Label" parent="GameUI/VictoryPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.35, 1)
+theme_override_font_sizes/font_size = 52
+text = "VICTORY!"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="GameUI/VictoryPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "You are the last one standing!"
+horizontal_alignment = 1
+
+[node name="VictoryStatsLabel" type="Label" parent="GameUI/VictoryPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Time: 00:00"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PlayAgainButton" type="Button" parent="GameUI/VictoryPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "Play Again"
+
+[node name="VictoryMenuButton" type="Button" parent="GameUI/VictoryPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "Main Menu"
+
+[node name="PausePanel" type="PanelContainer" parent="GameUI"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -160.0
+offset_right = 220.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("SB_dark_panel")
+
+[node name="VBox" type="VBoxContainer" parent="GameUI/PausePanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="GameUI/PausePanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="GameUI/PausePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="GameUI/PausePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "Restart"
+
+[node name="PauseMenuButton" type="Button" parent="GameUI/PausePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "Main Menu"
+
+[connection signal="pressed" from="GameUI/HUDPanel/PauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="GameUI/GameOverPanel/VBox/RetryButton" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="GameUI/GameOverPanel/VBox/MenuButton" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="GameUI/VictoryPanel/VBox/PlayAgainButton" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="GameUI/VictoryPanel/VBox/VictoryMenuButton" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="GameUI/PausePanel/VBox/ResumeButton" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="GameUI/PausePanel/VBox/RestartButton" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="GameUI/PausePanel/VBox/PauseMenuButton" to="." method="_on_menu_pressed"]

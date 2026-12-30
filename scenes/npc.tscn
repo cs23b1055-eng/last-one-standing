@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://npc000001"]
+
+[ext_resource type="Script" path="res://scripts/npc_controller.gd" id="1_script"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc"]
+radius = 0.35
+height = 1.6
+
+[node name="NPC" type="CharacterBody3D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.8, 0)
+shape = SubResource("CapsuleShape3D_npc")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="NameLabel" type="Label3D" parent="."]
+billboard = 1
+position = Vector3(0, 2.0, 0)
+font_size = 24
+modulate = Color(0.9, 1, 0.9, 1)
+text = "Contestant"
